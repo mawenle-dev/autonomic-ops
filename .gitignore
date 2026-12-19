@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime state, logs and secrets - never commit these
+*.log
+*.pid
+*.sock
+status.json
+ipc.token
+*.token
+.env
+.env.*
+!.env.example
+config/config.local.yaml
+config/config.yaml
+data/
+logs/
+run/
+backups/
+
+# Packaging / editor / OS
+*.tar.gz
+*.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+# Local throwaway test VM (QEMU program + disk image + cloud-init seed) - never commit
+.vm/
+
+# Temporary generator scripts (regenerable, not part of the shipped project)
+.tmp/
+
+# Portable package: NEVER committed. The EXE and bundle are build outputs,
+# not source - they are distributed via releases/manual copy, not git.
+release/portable/
+release/dist/
+!release/dist/.keep
+
+# Personal release notes / launch checklist - not part of the shipped project
+launch-kit/
+
+# Local build tools (PyInstaller), never committed
+.tools/
+
+# GitHub token and other secrets - never committed
+.secrets/
+
+# Internal roadmap, future-version material and working notes - NEVER public
+release/snapshots/
+release/versions.yaml
+release/receipts/
+release/channel/
+release/released.json
+CHANGELOG.md
+KNOWN_GAPS.md
+docs/handover/
+docs/memory/
+docs/human/
+docs/RELEASE.md
+docs/human/版本规划.md
+docs/human/发布操作.md
+docs/human/发布状态.md
+release/release.yaml
+发布台-*.bat
+发布台-*.vbs
+启动发布台*.bat
+tools/存放GitHub令牌.bat
+# generated acceptance report (internal matrix)
+audit-report.json
+
+# Bound account cache (owner/repo only, still never public)
+config/account.json
+
+# Version notes: only released versions are tracked; release_version.py adds
+# an exception for the version being released.
+release/docs/*.md
+!release/docs/1.0.0.md
