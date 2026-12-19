@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autonomic-ops"
-version = "1.0.0"
+version = "1.0.1"
 description = "An unattended, policy-gated self-healing operations agent for single Linux hosts"
 readme = "README.md"
 requires-python = ">=3.9"

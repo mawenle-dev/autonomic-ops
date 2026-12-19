@@ -29,7 +29,7 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.github.com"
 REPO = "mawenle-dev/autonomic-ops"
-PUBLISHED = ("v1.0.0",)
+PUBLISHED = ("v1.0.0", "v1.0.1")
 INTERNAL_PREFIXES = (
     "config/account.json", "audit-report.json", "release/receipts/",
     "release/portable/", "release/dist/", "release/snapshots/",
