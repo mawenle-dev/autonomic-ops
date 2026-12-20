@@ -17,8 +17,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 
+def _git_exe():
+    """Resolve git for hosts where the launcher PATH has no git on it."""
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        from release_version import git_exe
+        return git_exe()
+    except Exception:  # noqa: BLE001
+        return "git"
+
+
 def sh(*args):
-    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+    argv = list(args)
+    if argv and argv[0] == "git":
+        argv[0] = _git_exe()
+    p = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
