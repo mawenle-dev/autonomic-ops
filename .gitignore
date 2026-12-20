@@ -88,3 +88,4 @@ config/account.json
 release/docs/*.md
 !release/docs/1.0.0.md
 !release/docs/1.0.1.md
+!release/docs/1.0.2.md
