@@ -57,7 +57,7 @@ def git_exe() -> str:
             ]
     for c in candidates:
         if c and os.path.isfile(c):
-            return c
+            return os.path.normpath(c)
     raise SystemExit("git.exe not found: install Git or add it to PATH")
 
 
