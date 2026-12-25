@@ -129,8 +129,12 @@ def check_release(rel):
             blob = r.read()
         problems.extend(zip_problems(blob, ver))
     body = rel.get("body") or ""
-    if re.search(r"1\.0\.3|2\.0\.|3\.0\.|下一版|roadmap", body, re.I):
-        problems.append("release notes mention unpublished versions")
+    cur = tuple(int(x) for x in tag.lstrip("v").split("."))
+    future = [m.group(1) for m in re.finditer(r"(?<![\d.])(\d+\.\d+\.\d+)(?![\d.])", body)
+              if tuple(int(x) for x in m.group(1).split(".")) > cur]
+    if future or re.search(r"下一版|roadmap", body, re.I):
+        problems.append("release notes mention unpublished versions"
+                        + (": " + ", ".join(future[:3]) if future else ""))
     if re.search(r"发布器|publisher|portable|EXE", body, re.I):
         problems.append("release notes advertise a portable publisher/EXE")
     return problems
