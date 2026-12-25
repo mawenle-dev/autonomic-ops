@@ -1,6 +1,6 @@
 """Version and identity constants for AutonomicOps."""
 
-VERSION = "1.0.2"
+VERSION = "1.0.4"
 CODENAME = "aegis"
 PRODUCT = "AutonomicOps"
 PRODUCT_CN = "自治无人值守运维 Agent"
