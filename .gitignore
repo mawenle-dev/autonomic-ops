@@ -91,3 +91,5 @@ release/docs/*.md
 !release/docs/1.0.2.md
 
 !release/docs/1.0.3.md
+
+!release/docs/1.0.4.md
